@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merchandising · Diana</title>
+<meta name="description" content="Il negozio ufficiale di Diana: magliette, felpe, vinile, poster e cappellini.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M9 6h6.5a10 10 0 0 1 0 20H9z' fill='none' stroke='%231A1A1A' stroke-width='3.4'/%3E%3Crect x='6' y='28' width='20' height='3' fill='%233B82F6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .shop-intro { padding-bottom: clamp(32px, 5vw, 56px); }
+  .shop-intro p.lead { color: var(--muted); margin-top: 16px; max-width: 52ch; }
+  .shop { padding-top: 0; }
+
+  /* Griglia prodotti: 2 colonne su desktop, 1 su mobile */
+  .products {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 48px);
+    list-style: none; padding: 0;
+  }
+  .product {
+    display: flex; flex-direction: column;
+    padding: 16px 16px 20px; margin: -16px -16px -20px; /* lo spazio per l'ombra non sposta la griglia */
+    border-radius: 16px;
+    background: var(--white);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .product-media {
+    position: relative; overflow: hidden; border-radius: 8px;
+    display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: inherit;
+  }
+  /* Badge nell'angolo in alto a destra dell'immagine (non si ingrandisce con lei) */
+  .product-tag {
+    position: absolute; top: 14px; right: 14px; z-index: 1;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--blue); color: var(--white);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2;
+  }
+  .product-tag.dark { background: var(--ink); }
+  .product-image { transition: transform 0.5s var(--ease); }
+  img.product-image { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--placeholder); }
+
+  /* Effetti al passaggio del mouse (solo dove esiste il puntatore) e con la tastiera */
+  @media (hover: hover) {
+    .product:hover { transform: scale(1.02); box-shadow: 0 18px 40px rgba(26, 26, 26, 0.12); }
+    .product:hover .product-image { transform: scale(1.05); }
+    .product:hover .buy { color: var(--white); background: var(--blue); }
+    .product .buy:hover { background: var(--blue-dark); }
+  }
+  .product:focus-within { box-shadow: 0 18px 40px rgba(26, 26, 26, 0.12); }
+  .product:focus-within .buy { color: var(--white); background: var(--blue); }
+  .product-image {
+    aspect-ratio: 1;
+    display: grid; place-items: center;
+    background: var(--placeholder);
+    color: var(--muted); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .product-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 20px; }
+  .product h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+  .product .price { font-size: 1.25rem; font-weight: 600; white-space: nowrap; }
+  .size-field { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; align-self: flex-start; }
+  .size-field label, .size-field .label { font-size: 0.8125rem; color: var(--muted); }
+  .size-field select {
+    min-height: 48px; min-width: 120px; padding: 0 44px 0 20px;
+    font: inherit; color: var(--ink);
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%231A1A1A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center / 18px;
+    border: 1.5px solid var(--line); border-radius: 999px;
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .size-field select:hover, .size-field select:focus { border-color: var(--blue); outline: none; }
+  .size-field .fixed {
+    min-height: 48px; display: flex; align-items: center; padding: 0 20px;
+    border: 1.5px dashed var(--line); border-radius: 999px; color: var(--muted);
+  }
+  .product-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .product-actions .btn { flex: 1 1 180px; padding-inline: 20px; }
+
+  /* Anteprima rapida */
+  .quick-view {
+    width: min(920px, calc(100% - 32px)); max-height: calc(100dvh - 48px);
+    margin: auto; /* centrato: il reset globale toglie il margine automatico del dialog */
+    padding: 0; border: 0; border-radius: 20px;
+    background: var(--white); color: var(--ink);
+    box-shadow: 0 30px 80px rgba(26, 26, 26, 0.25);
+    overflow: auto;
+  }
+  .quick-view::backdrop { background: rgba(26, 26, 26, 0.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .quick-view[open] { animation: qv-in 0.35s var(--ease); }
+  .quick-view[open]::backdrop { animation: qv-fade 0.35s var(--ease); }
+  @keyframes qv-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
+  @keyframes qv-fade { from { opacity: 0; } }
+  .qv-grid { display: grid; grid-template-columns: 1.05fr 1fr; }
+  .qv-media { position: relative; background: var(--placeholder); }
+  .qv-media .product-image { height: 100%; min-height: 100%; border-radius: 0; }
+  .qv-info { display: flex; flex-direction: column; gap: 16px; padding: 48px 40px 40px; }
+  .qv-info h2 { font-size: clamp(1.5rem, 3vw, 2rem); padding-right: 32px; }
+  .qv-desc { color: var(--muted); }
+  .qv-price { font-size: 1.5rem; font-weight: 600; }
+  .qv-info .size-field { margin-top: 0; align-items: flex-start; }
+  .qv-media .product-image { aspect-ratio: 1; }
+  .qv-info .buy { margin-top: auto; width: 100%; min-height: 56px; }
+  .qv-close {
+    position: absolute; top: 14px; right: 14px; z-index: 2;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    border: 0; border-radius: 50%; cursor: pointer;
+    background: var(--white); box-shadow: 0 2px 10px rgba(26, 26, 26, 0.1);
+  }
+  .qv-close:hover { color: var(--blue); }
+  .qv-close svg { width: 22px; height: 22px; }
+  @media (max-width: 720px) {
+    .qv-grid { grid-template-columns: 1fr; }
+    .qv-media .product-image { aspect-ratio: 1; height: auto; }
+    .qv-info { padding: 24px 20px 24px; }
+    .qv-info .buy { margin-top: 8px; }
+  }
+
+  @media (max-width: 720px) {
+    .products { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">DIANA</a>
+    <nav aria-label="Principale">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#musica">Musica</a></li>
+        <li><a href="merch.html" aria-current="page">Merchandising</a></li>
+        <li><a href="tour.html">Tour</a></li>
+      </ul>
+    </nav>
+    <button class="cart-toggle" type="button" aria-label="Carrello">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="cart-badge" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="shop-intro">
+    <div class="wrap">
+      <p class="eyebrow">Negozio ufficiale</p>
+      <h1 class="page-title">Merchandising</h1>
+      <p class="lead">Capi, vinile e poster ufficiali di Diana. Tirature limitate, finché durano.</p>
+    </div>
+  </section>
+
+  <section class="shop" id="prodotti" aria-label="Prodotti">
+    <div class="wrap">
+      <!-- Foto prodotto da Pexels (licenza gratuita), ritagliate in quadrato: sostituirle con le foto vere in images/. SEGNAPOSTO: descrizioni in data-desc -->
+      <ul class="products">
+        <li class="product" data-product="tshirt" data-image="images/maglietta.jpg" data-name="Maglietta dell’album" data-desc="Maglietta in cotone pesante con la grafica dell’album stampata sul fronte. Vestibilità regolare, unisex." data-price="35" data-added="aggiunta" data-stripe="https://buy.stripe.com/test_14AeVe2qhdNt8zWcIn9fW00">
+          <button class="product-media" type="button" aria-haspopup="dialog" aria-label="Anteprima rapida: Maglietta dell’album"><img class="product-image" src="images/maglietta.jpg" alt="" width="1000" height="1000" loading="lazy"></button>
+          <div class="product-head"><h2>Maglietta dell’album</h2><p class="price">$35</p></div>
+          <div class="size-field">
+            <label for="size-tshirt">Taglia</label>
+            <select id="size-tshirt"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
+          </div>
+          <div class="product-actions">
+            <button class="btn add" type="button">Aggiungi al carrello</button>
+            <a class="btn btn-outline buy" href="https://buy.stripe.com/test_14AeVe2qhdNt8zWcIn9fW00" target="_blank" rel="noopener" aria-label="Acquista ora: Maglietta dell’album (pagamento sicuro, si apre in una nuova scheda)"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Acquista ora</a>
+          </div>
+        </li>
+
+        <li class="product" data-product="hoodie" data-image="images/felpa.jpg" data-name="Felpa con cappuccio “Debut”" data-desc="Felpa con cappuccio in cotone felpato, logo “Debut” ricamato sul petto e tasca a marsupio. Unisex." data-price="65" data-added="aggiunta" data-stripe="https://buy.stripe.com/test_00wdRa6Gx7p503q4bR9fW01">
+          <button class="product-media" type="button" aria-haspopup="dialog" aria-label="Anteprima rapida: Felpa con cappuccio “Debut”"><img class="product-image" src="images/felpa.jpg" alt="" width="1000" height="1000" loading="lazy"><span class="product-tag">Best seller</span></button>
+          <div class="product-head"><h2>Felpa con cappuccio “Debut”</h2><p class="price">$65</p></div>
+          <div class="size-field">
+            <label for="size-hoodie">Taglia</label>
+            <select id="size-hoodie"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
+          </div>
+          <div class="product-actions">
+            <button class="btn add" type="button">Aggiungi al carrello</button>
+            <a class="btn btn-outline buy" href="https://buy.stripe.com/test_00wdRa6Gx7p503q4bR9fW01" target="_blank" rel="noopener" aria-label="Acquista ora: Felpa con cappuccio “Debut” (pagamento sicuro, si apre in una nuova scheda)"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Acquista ora</a>
+          </div>
+        </li>
+
+        <li class="product" data-product="vinyl" data-image="images/vinile.jpg" data-name="Vinile in edizione limitata" data-desc="Il debutto di Diana su vinile 180 g in edizione limitata e numerata, con busta interna illustrata." data-price="30" data-added="aggiunto" data-stripe="https://buy.stripe.com/test_dRmfZic0R5gXcQceQv9fW02">
+          <button class="product-media" type="button" aria-haspopup="dialog" aria-label="Anteprima rapida: Vinile in edizione limitata"><img class="product-image" src="images/vinile.jpg" alt="" width="1000" height="1000" loading="lazy"><span class="product-tag dark">Limited</span></button>
+          <div class="product-head"><h2>Vinile in edizione limitata</h2><p class="price">$30</p></div>
+          <div class="product-actions">
+            <button class="btn add" type="button">Aggiungi al carrello</button>
+            <a class="btn btn-outline buy" href="https://buy.stripe.com/test_dRmfZic0R5gXcQceQv9fW02" target="_blank" rel="noopener" aria-label="Acquista ora: Vinile in edizione limitata (pagamento sicuro, si apre in una nuova scheda)"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Acquista ora</a>
+          </div>
+        </li>
+
+        <li class="product" data-product="poster" data-image="images/poster.jpg" data-name="Poster con la copertina dell’album" data-desc="La copertina dell’album stampata su carta opaca di qualità museale, formato 50 × 70 cm. Cornice non inclusa." data-price="20" data-added="aggiunto" data-stripe="https://buy.stripe.com/test_5kQ28sfd37p56rO0ZF9fW03">
+          <button class="product-media" type="button" aria-haspopup="dialog" aria-label="Anteprima rapida: Poster con la copertina dell’album"><img class="product-image" src="images/poster.jpg" alt="" width="1000" height="1000" loading="lazy"></button>
+          <div class="product-head"><h2>Poster con la copertina dell’album</h2><p class="price">$20</p></div>
+          <div class="product-actions">
+            <button class="btn add" type="button">Aggiungi al carrello</button>
+            <a class="btn btn-outline buy" href="https://buy.stripe.com/test_5kQ28sfd37p56rO0ZF9fW03" target="_blank" rel="noopener" aria-label="Acquista ora: Poster con la copertina dell’album (pagamento sicuro, si apre in una nuova scheda)"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Acquista ora</a>
+          </div>
+        </li>
+
+        <li class="product" data-product="cap" data-image="images/cappellino.jpg" data-name="Cappellino classico da papà" data-desc="Cappellino classico da papà in twill di cotone con logo ricamato e chiusura regolabile sul retro." data-price="25" data-added="aggiunto" data-stripe="https://buy.stripe.com/test_eVqbJ2aWNbFlaI49wb9fW04" data-size="Taglia unica">
+          <button class="product-media" type="button" aria-haspopup="dialog" aria-label="Anteprima rapida: Cappellino classico da papà"><img class="product-image" src="images/cappellino.jpg" alt="" width="1000" height="1000" loading="lazy"></button>
+          <div class="product-head"><h2>Cappellino classico da papà</h2><p class="price">$25</p></div>
+          <div class="size-field">
+            <span class="label">Taglia</span>
+            <span class="fixed">Taglia unica</span>
+          </div>
+          <div class="product-actions">
+            <button class="btn add" type="button">Aggiungi al carrello</button>
+            <a class="btn btn-outline buy" href="https://buy.stripe.com/test_eVqbJ2aWNbFlaI49wb9fW04" target="_blank" rel="noopener" aria-label="Acquista ora: Cappellino classico da papà (pagamento sicuro, si apre in una nuova scheda)"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Acquista ora</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Diana</span>
+    <span>Tutti i diritti riservati</span>
+  </div>
+</footer>
+
+<dialog class="quick-view" aria-labelledby="qv-title">
+  <button class="qv-close" type="button" aria-label="Chiudi l'anteprima">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="qv-grid">
+    <div class="qv-media"></div>
+    <div class="qv-info">
+      <h2 id="qv-title"></h2>
+      <p class="qv-desc"></p>
+      <p class="qv-price"></p>
+      <div class="qv-size"></div>
+      <a class="btn buy" href="#" target="_blank" rel="noopener"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Acquista ora</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="cart.js"></script>
+<script>
+  // Anteprima rapida: clic sull'immagine di un prodotto
+  (() => {
+    const dialog = document.querySelector('.quick-view');
+    const media = dialog.querySelector('.qv-media');
+    const title = dialog.querySelector('#qv-title');
+    const desc = dialog.querySelector('.qv-desc');
+    const price = dialog.querySelector('.qv-price');
+    const sizeBox = dialog.querySelector('.qv-size');
+    const buy = dialog.querySelector('.buy');
+    let card = null;
+
+    function openFor(product) {
+      card = product;
+      const name = product.dataset.name;
+      // immagine e badge copiati dalla scheda
+      media.innerHTML = '';
+      product.querySelectorAll('.product-media > *').forEach((el) => media.appendChild(el.cloneNode(true)));
+      title.textContent = name;
+      desc.textContent = product.dataset.desc || '';
+      price.textContent = product.querySelector('.price').textContent;
+      // selettore delle taglie, sincronizzato con quello della scheda
+      sizeBox.innerHTML = '';
+      const cardSize = product.querySelector('.size-field');
+      if (cardSize) {
+        const copy = cardSize.cloneNode(true);
+        const select = copy.querySelector('select');
+        if (select) {
+          select.id = 'qv-size-select';
+          copy.querySelector('label').htmlFor = 'qv-size-select';
+          const original = cardSize.querySelector('select');
+          select.value = original.value;
+          select.addEventListener('change', () => { original.value = select.value; });
+        }
+        sizeBox.appendChild(copy);
+      }
+      buy.href = product.dataset.stripe;
+      buy.setAttribute('aria-label', `Acquista ora: ${name} (pagamento sicuro, si apre in una nuova scheda)`);
+      dialog.showModal();
+    }
+
+    function close() { dialog.close(); }
+    dialog.addEventListener('close', () => { if (card) card.querySelector('.product-media').focus({ preventScroll: true }); });
+    dialog.querySelector('.qv-close').addEventListener('click', close);
+    // clic sullo sfondo sfumato: chiude
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) close(); });
+
+    document.querySelectorAll('.product').forEach((product) => {
+      product.querySelector('.product-media').addEventListener('click', () => openFor(product));
+    });
+  })();
+</script>
+</body>
+</html>

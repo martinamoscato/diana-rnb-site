@@ -1,0 +1,23 @@
+# File di sistema macOS e Windows
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Impostazioni degli editor
+.vscode/
+.idea/
+*.swp
+
+# Impostazioni locali di Claude Code
+.claude/
+
+# Segreti: mai pubblicare
+.env
+.env.*
+!.env.example
+
+# Dipendenze, log e file temporanei
+node_modules/
+*.log
+*.tmp

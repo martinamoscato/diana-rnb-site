@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diana</title>
+<meta name="description" content="Diana, artista R&amp;B. Ascolta il nuovo singolo, scopri il merchandising e iscriviti alla mailing list.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M9 6h6.5a10 10 0 0 1 0 20H9z' fill='none' stroke='%231A1A1A' stroke-width='3.4'/%3E%3Crect x='6' y='28' width='20' height='3' fill='%233B82F6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Hero */
+  .hero {
+    min-height: calc(100svh - var(--bar));
+    display: flex; align-items: center;
+    padding-block: 64px;
+  }
+  .hero .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero h1 {
+    font-size: clamp(4.5rem, 18vw, 13rem);
+    font-weight: 900; line-height: 0.9; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-right: -0.04em; /* compensa la spaziatura dopo l'ultima lettera */
+  }
+  /* Sottolineatura animata a gradiente blu */
+  .underline {
+    display: block;
+    width: 100%; height: clamp(8px, 1.2vw, 14px);
+    margin-top: clamp(14px, 2vw, 24px);
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--blue-dark), var(--blue), var(--blue-light), var(--blue), var(--blue-dark));
+    background-size: 200% 100%;
+    transform-origin: left center;
+    animation: draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both, shimmer 4s linear 1.3s infinite;
+  }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  .hero p { margin-top: 28px; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); color: var(--muted); letter-spacing: 0.02em; }
+
+  /* Singolo in evidenza */
+  .single .wrap { display: flex; align-items: center; gap: clamp(32px, 6vw, 80px); }
+  .cover {
+    flex: 0 0 auto;
+    width: 300px; height: auto; aspect-ratio: 1; object-fit: cover;
+    display: block; border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(29, 78, 216, 0.25);
+    background: var(--placeholder);
+    color: var(--muted); font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .single-info p.meta { color: var(--muted); margin-top: 8px; }
+  .player { display: flex; align-items: center; gap: 18px; margin-top: 32px; }
+  .play {
+    width: 72px; height: 72px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    border: 0; border-radius: 50%; cursor: pointer;
+    background: var(--blue); color: var(--white);
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .play:hover { background: var(--blue-dark); transform: scale(1.05); }
+  .play:active { transform: scale(0.96); }
+  .play svg { width: 26px; height: 26px; }
+  .play .icon-pause { display: none; }
+  .play[aria-pressed="true"] .icon-play { display: none; }
+  .play[aria-pressed="true"] .icon-pause { display: block; }
+  .player-body { flex: 1; min-width: 0; max-width: 340px; }
+  .player-status { font-weight: 500; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .player-status small { color: var(--muted); font-weight: 400; font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* Barra di avanzamento: la parte ascoltata è blu */
+  .seek {
+    --pos: 0%;
+    width: 100%; height: 20px; margin-top: 6px;
+    appearance: none; -webkit-appearance: none; background: none; cursor: pointer;
+  }
+  .seek::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: linear-gradient(var(--blue), var(--blue)) 0 / var(--pos) 100% no-repeat, var(--line); }
+  .seek::-moz-range-track { height: 4px; border-radius: 999px; background: var(--line); }
+  .seek::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--blue); }
+  .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--blue); border: 0; }
+  .seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: 0; }
+
+  /* Merchandising in evidenza */
+  .merch .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 80px); }
+  .merch-image {
+    width: 100%; height: auto; object-fit: cover;
+    aspect-ratio: 4 / 5;
+    display: grid; place-items: center;
+    background: var(--placeholder);
+    color: var(--muted); font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .merch h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.15; margin-top: 20px; }
+  .merch .desc { color: var(--muted); margin-top: 12px; max-width: 42ch; }
+  .price { font-size: 1.5rem; font-weight: 600; margin: 24px 0 28px; }
+
+  /* Mailing list */
+  .newsletter { text-align: center; }
+  .newsletter .wrap { max-width: 640px; }
+  .newsletter p.lead { color: var(--muted); margin-top: 12px; }
+  .signup { display: flex; gap: 12px; margin-top: 32px; }
+  .signup input {
+    flex: 1; min-width: 0; min-height: 48px; padding: 0 22px;
+    font: inherit; color: var(--ink);
+    background: var(--white);
+    border: 1.5px solid var(--line); border-radius: 999px;
+    transition: border-color 0.2s;
+  }
+  .signup input::placeholder { color: #8A8A8A; }
+  .signup input:focus { outline: none; border-color: var(--blue); }
+  .signup input[aria-invalid="true"] { border-color: var(--ink); }
+  .form-message { min-height: 1.6em; margin-top: 16px; font-weight: 500; }
+  .form-message.ok { color: var(--blue); }
+
+  @media (max-width: 760px) {
+    .single .wrap { flex-direction: column; align-items: flex-start; }
+    .cover { width: min(300px, 100%); }
+    .merch .wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .signup { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">DIANA</a>
+    <nav aria-label="Principale">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="index.html#musica">Musica</a></li>
+        <li><a href="merch.html">Merchandising</a></li>
+        <li><a href="tour.html">Tour</a></li>
+      </ul>
+    </nav>
+    <button class="cart-toggle" type="button" aria-label="Carrello">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="cart-badge" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Diana">
+    <div class="wrap">
+      <h1>Diana<span class="underline" aria-hidden="true"></span></h1>
+      <p>R&amp;B · Voce, anima, notte</p>
+    </div>
+  </section>
+
+  <section class="single" id="musica" aria-labelledby="single-title">
+    <div class="wrap">
+      <!-- Copertina provvisoria disegnata per il sito: sostituire images/copertina.jpg con quella ufficiale -->
+      <img class="cover" src="images/copertina.jpg" alt="Copertina di Velvet Hours: un disco blu luminoso su fondo blu notte, con le scritte DIANA e VELVET HOURS" width="300" height="300">
+      <div class="single-info">
+        <p class="eyebrow">Nuovo singolo</p>
+        <h2 id="single-title">Velvet Hours</h2>
+        <p class="meta">Diana · 2026 · <span class="track-length">2:41</span></p>
+        <div class="player">
+          <button class="play" type="button" aria-pressed="false" aria-label="Riproduci Velvet Hours">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+          <div class="player-body">
+            <p class="player-status"><span class="state">Ascolta ora</span><small><span class="current">0:00</span> / <span class="total">2:41</span></small></p>
+            <input class="seek" type="range" min="0" max="161" step="0.1" value="0" aria-label="Posizione nel brano">
+          </div>
+        </div>
+        <!-- SEGNAPOSTO: brano dimostrativo "Rnb Music" di BLESKSOUND (Pixabay, licenza Pixabay Content License).
+             Sostituire audio/singolo.mp3 con il vero singolo di Diana. -->
+        <audio class="track" src="audio/singolo.mp3" preload="metadata"></audio>
+      </div>
+    </div>
+  </section>
+
+  <section class="merch" aria-labelledby="merch-title">
+    <div class="wrap">
+      <img class="merch-image" src="images/felpa.jpg" alt="Felpa con cappuccio “Debut”, bianca, vista da dietro" width="1000" height="1000" loading="lazy">
+      <div>
+        <p class="eyebrow">Merchandising</p>
+        <h2 id="merch-title">In evidenza</h2>
+        <h3>Felpa con cappuccio “Debut”</h3>
+        <p class="desc">Cotone pesante, logo ricamato sul petto. Unisex, taglie dalla S alla XL.</p>
+        <p class="price">$65.00</p>
+        <a class="btn" href="merch.html">Acquista ora</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter" aria-labelledby="news-title">
+    <div class="wrap">
+      <p class="eyebrow">Mailing list</p>
+      <h2 id="news-title">Resta in contatto</h2>
+      <p class="lead">Nuova musica, date del tour e merchandising in anteprima, direttamente nella tua casella.</p>
+      <form class="signup" novalidate>
+        <label class="visually-hidden" for="email">Indirizzo e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="La tua e-mail" required aria-describedby="form-message">
+        <button class="btn" type="submit">Iscriviti</button>
+      </form>
+      <p class="form-message" id="form-message" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Diana</span>
+    <span>Tutti i diritti riservati</span>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+  // Lettore del singolo: riproduce audio/singolo.mp3
+  const audio = document.querySelector('.track');
+  const play = document.querySelector('.play');
+  const state = document.querySelector('.player-status .state');
+  const current = document.querySelector('.player-status .current');
+  const total = document.querySelector('.player-status .total');
+  const length = document.querySelector('.track-length');
+  const seek = document.querySelector('.seek');
+  const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+  function setPlaying(playing) {
+    play.setAttribute('aria-pressed', String(playing));
+    play.setAttribute('aria-label', (playing ? 'Metti in pausa' : 'Riproduci') + ' Velvet Hours');
+    state.textContent = playing ? 'In riproduzione' : (audio.currentTime > 0 && !audio.ended ? 'In pausa' : 'Ascolta ora');
+  }
+  function showTime() {
+    current.textContent = fmt(audio.currentTime);
+    seek.value = audio.currentTime;
+    seek.style.setProperty('--pos', (audio.duration ? audio.currentTime / audio.duration * 100 : 0) + '%');
+  }
+
+  play.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().catch(() => { state.textContent = 'Impossibile riprodurre il brano'; });
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', () => setPlaying(true));
+  audio.addEventListener('pause', () => setPlaying(false));
+  audio.addEventListener('ended', () => { audio.currentTime = 0; showTime(); setPlaying(false); });
+  audio.addEventListener('timeupdate', showTime);
+  audio.addEventListener('loadedmetadata', () => {
+    total.textContent = length.textContent = fmt(audio.duration);
+    seek.max = audio.duration;
+  });
+  audio.addEventListener('error', () => { state.textContent = 'Brano non disponibile'; play.disabled = true; });
+  seek.addEventListener('input', () => { audio.currentTime = Number(seek.value); showTime(); });
+
+  // Mailing list: solo front-end, mostra un messaggio di conferma
+  const form = document.querySelector('.signup');
+  const email = form.querySelector('input');
+  const message = document.getElementById('form-message');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!email.checkValidity()) {
+      email.setAttribute('aria-invalid', 'true');
+      message.className = 'form-message';
+      message.textContent = 'Inserisci un indirizzo e-mail valido.';
+      email.focus();
+      return;
+    }
+    email.removeAttribute('aria-invalid');
+    message.className = 'form-message ok';
+    message.textContent = 'Grazie! Sei nella mailing list di Diana.';
+    form.reset();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour · Diana</title>
+<meta name="description" content="Le prossime date del tour di Diana e i biglietti.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M9 6h6.5a10 10 0 0 1 0 20H9z' fill='none' stroke='%231A1A1A' stroke-width='3.4'/%3E%3Crect x='6' y='28' width='20' height='3' fill='%233B82F6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tour .page-title { margin-bottom: clamp(40px, 6vw, 72px); }
+
+  .dates { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
+  .date-row {
+    display: grid; grid-template-columns: minmax(150px, 220px) 1fr auto;
+    align-items: center; gap: 16px clamp(20px, 4vw, 48px);
+    padding-block: clamp(24px, 3vw, 32px);
+    border-bottom: 1px solid var(--line);
+    /* Entrata discreta, una riga alla volta */
+    animation: rise 0.7s var(--ease) both;
+    animation-delay: calc(0.15s + var(--i) * 0.12s);
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+  .date {
+    font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 900; line-height: 1;
+    color: var(--blue); letter-spacing: -0.01em; text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .date small { display: block; margin-top: 6px; font-size: 0.8125rem; font-weight: 500; color: var(--muted); letter-spacing: 0.12em; }
+  .city { font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-weight: 800; line-height: 1.2; }
+  .venue { color: var(--muted); margin-top: 2px; }
+
+  @media (max-width: 640px) {
+    .date-row { grid-template-columns: 1fr; }
+    .date-row .btn { justify-self: start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">DIANA</a>
+    <nav aria-label="Principale">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#musica">Musica</a></li>
+        <li><a href="merch.html">Merchandising</a></li>
+        <li><a href="tour.html" aria-current="page">Tour</a></li>
+      </ul>
+    </nav>
+    <button class="cart-toggle" type="button" aria-label="Carrello">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="cart-badge" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="tour" aria-labelledby="tour-title">
+    <div class="wrap">
+      <p class="eyebrow">Tour 2027</p>
+      <h1 class="page-title" id="tour-title">Prossimi concerti</h1>
+
+      <!-- SEGNAPOSTO: date, locali e link ai biglietti sono provvisori -->
+      <ol class="dates">
+        <li class="date-row" style="--i: 0">
+          <p class="date"><time datetime="2027-03-15">15 Mar</time><small>Lun · 2027</small></p>
+          <div><p class="city">Milano</p><p class="venue">Alcatraz</p></div>
+          <a class="btn" href="https://example.com/biglietti/milano" aria-label="Acquista biglietti per Milano, 15 marzo">Acquista biglietti</a>
+        </li>
+        <li class="date-row" style="--i: 1">
+          <p class="date"><time datetime="2027-03-18">18 Mar</time><small>Gio · 2027</small></p>
+          <div><p class="city">Bologna</p><p class="venue">Estragon Club</p></div>
+          <a class="btn" href="https://example.com/biglietti/bologna" aria-label="Acquista biglietti per Bologna, 18 marzo">Acquista biglietti</a>
+        </li>
+        <li class="date-row" style="--i: 2">
+          <p class="date"><time datetime="2027-03-21">21 Mar</time><small>Dom · 2027</small></p>
+          <div><p class="city">Firenze</p><p class="venue">Viper Theatre</p></div>
+          <a class="btn" href="https://example.com/biglietti/firenze" aria-label="Acquista biglietti per Firenze, 21 marzo">Acquista biglietti</a>
+        </li>
+        <li class="date-row" style="--i: 3">
+          <p class="date"><time datetime="2027-03-25">25 Mar</time><small>Gio · 2027</small></p>
+          <div><p class="city">Roma</p><p class="venue">Atlantico</p></div>
+          <a class="btn" href="https://example.com/biglietti/roma" aria-label="Acquista biglietti per Roma, 25 marzo">Acquista biglietti</a>
+        </li>
+        <li class="date-row" style="--i: 4">
+          <p class="date"><time datetime="2027-03-28">28 Mar</time><small>Dom · 2027</small></p>
+          <div><p class="city">Napoli</p><p class="venue">Casa della Musica</p></div>
+          <a class="btn" href="https://example.com/biglietti/napoli" aria-label="Acquista biglietti per Napoli, 28 marzo">Acquista biglietti</a>
+        </li>
+        <li class="date-row" style="--i: 5">
+          <p class="date"><time datetime="2027-04-02">02 Apr</time><small>Ven · 2027</small></p>
+          <div><p class="city">Torino</p><p class="venue">Hiroshima Mon Amour</p></div>
+          <a class="btn" href="https://example.com/biglietti/torino" aria-label="Acquista biglietti per Torino, 2 aprile">Acquista biglietti</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Diana</span>
+    <span>Tutti i diritti riservati</span>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+</body>
+</html>
